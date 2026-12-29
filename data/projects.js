@@ -15,7 +15,7 @@ window.DM_PROJECTS = [
 
         title: '메가티켓 (Mega Ticket)',
         subtitle: '대규모 동시 접속 티켓 예매 클라우드 인프라 · 6인 팀 프로젝트',
-        lead: '맡은 역할 · IaC · CI/CD',
+        lead: '역할 · IaC · CI/CD',
 
         description:
             '티켓 예매처럼 순간 트래픽이 몰리는 서비스를 AWS EKS 위에 안정적으로 올린 6인 팀 프로젝트입니다. 제가 맡은 파트는 IaC(Terraform)와 CI/CD(GitHub Actions · Argo CD)로, 같은 환경을 코드로 재현하고 Git 커밋 하나로 검증·배포가 자동화되도록 구성했습니다.',
@@ -32,7 +32,7 @@ window.DM_PROJECTS = [
         ],
 
         metrics: [
-            ['맡은 역할', 'IaC · CI/CD'],
+            ['역할', 'IaC · CI/CD'],
             ['Terraform 모듈', '17개 (prd · dr 공용)'],
             ['인증 방식', 'OIDC 임시 키'],
         ],
@@ -396,12 +396,6 @@ window.DM_PROJECTS = [
             'CodeDeploy'
         ],
 
-        architecture:
-            'images/architecture/sub01/sub01-architecture.png',
-
-        architectureText:
-            'GitHub Actions → ECR → CodePipeline / CodeDeploy · ALB → EC2 Auto Scaling',
-
         features: [
             {
                 no: '01',
@@ -493,12 +487,6 @@ window.DM_PROJECTS = [
             'Argo CD'
         ],
 
-        architecture:
-            'images/architecture/sub02/sub02-architecture.png',
-
-        architectureText:
-            'ALB Ingress → EKS Frontend / Backend → RDS Proxy → RDS MySQL',
-
         features: [
             {
                 no: '01',
@@ -570,7 +558,7 @@ window.DM_PROJECTS = [
         number: 'FRONTEND 01',
         type: 'frontend',
         category: 'frontend',
-        open: false,
+        open: true,
         label: 'FRONTEND / 화면기획 · 프론트엔드',
 
         title: '그란코 고객관리시스템 (CRM 1.0)',
@@ -583,7 +571,7 @@ window.DM_PROJECTS = [
         tags: ['React', 'TypeScript', 'SCSS', 'Figma', 'REST API', 'GitLab'],
 
         metrics: [
-            ['맡은 역할', '화면기획 · UI/UX · 프론트엔드'],
+            ['역할', '화면기획 · UI/UX · 프론트엔드'],
             ['기간 · 인원', '2024.12~2025.03 · 4인'],
         ],
 
@@ -630,7 +618,9 @@ window.DM_PROJECTS = [
                 heading: 'CRM 구현 화면',
                 summary: '고객·영업 관리 화면 (민감정보 보호 처리)',
                 items: [
-                    ['crm-main.jpg', 'CRM 메인', '고객 지도·상담 관리 · 민감정보 블러 처리']
+                    ['crm-main.jpg', '고객사 지도', '지도 기반 고객사 조회·검색 (민감정보 블러)'],
+                    ['crm-list.jpg', '업무 관리', '문의·제안·계약·납품 진행단계 관리 (민감정보 블러)'],
+                    ['crm-form.jpg', '고객사 등록', '신규·기존 회원 정보 등록 화면']
                 ]
             }
         ],
@@ -668,7 +658,7 @@ window.DM_PROJECTS = [
         tags: ['React', 'Redux', 'ECharts', 'Tailwind CSS', 'REST API'],
 
         metrics: [
-            ['맡은 역할', '화면기획 · 프론트엔드'],
+            ['역할', '화면기획 · 프론트엔드'],
             ['핵심', 'ECharts 실시간 차트'],
         ],
 
@@ -699,6 +689,20 @@ window.DM_PROJECTS = [
             }
         ],
 
+        galleries: [
+            {
+                id: 'dash',
+                label: '대시보드',
+                heading: '모니터링 대시보드',
+                summary: '실시간 · 이력 · 종합 화면 (ECharts, 샘플 데이터)',
+                items: [
+                    ['juyeon-realtime.jpg', '실시간 모니터링', '포집 농도 실시간 추이·측정 로그'],
+                    ['juyeon-history.jpg', '이력 조회', '기간별 측정 이력 추이·집계 테이블'],
+                    ['juyeon-overall.jpg', '종합 현황', '가동률·처리량 요약 · 일자별 포집량 · 상태 분포']
+                ]
+            }
+        ],
+
         process: [
             ['01', '요구 분석', '모니터링 지표·화면 요구사항 정리'],
             ['02', '화면 설계', '실시간·이력 페이지 구조 및 컴포넌트 설계'],
@@ -718,7 +722,7 @@ window.DM_PROJECTS = [
         number: 'AI 01',
         type: 'ai',
         category: 'ai',
-        open: false,
+        open: true,
         label: 'AI / 객체탐지 · 컴퓨터비전',
 
         title: '스마트 횡단보도 위험도 분석',
@@ -731,7 +735,7 @@ window.DM_PROJECTS = [
         tags: ['Python', 'YOLO11s', 'OpenCV', 'ROI 분석', 'Object Tracking'],
 
         metrics: [
-            ['맡은 역할', '모델 적용 · 위험도 로직'],
+            ['역할', '모델 적용 · 위험도 로직'],
             ['위험도', '0 ~ 100 점수화'],
         ],
 

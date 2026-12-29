@@ -1387,3 +1387,92 @@ a:focus-visible {
 .result-solo { width: 100%; }
 
 .ts-slide[hidden] { display: none !important; }
+
+/* ===== 수정2: 이력 path 연속형(탭/박스 제거) ===== */
+.profile__path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 0;
+}
+.profile__path li {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: 13.5px;
+    color: #52627d;
+    font-weight: 600;
+}
+.profile__path li:not(:last-child)::after {
+    content: "→";
+    margin: 0 12px;
+    color: #b6c3d8;
+    font-weight: 400;
+}
+
+/* ===== 수정2: 프론트엔드 2개 색 구분 ===== */
+#project-crm {
+    --accent: var(--teal);
+    --accent-soft: #e6f6f4;
+}
+#project-juyeon {
+    --accent: #d6568a;
+    --accent-soft: #fdeaf2;
+}
+
+/* ===== 신규: 스킬 영역 ===== */
+.skills {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+.skills__title {
+    margin: 0 0 16px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #8a98b2;
+}
+.skills__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px 28px;
+}
+.skills__group h4 {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    padding-left: 11px;
+    border-left: 3px solid var(--c, var(--blue));
+    line-height: 1.1;
+}
+.skills__group[data-k="cloud"]    { --c: var(--blue); }
+.skills__group[data-k="cicd"]     { --c: #0d9488; }
+.skills__group[data-k="frontend"] { --c: #d6568a; }
+.skills__group[data-k="backend"]  { --c: #4f46e5; }
+.skills__group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.skills__group li {
+    font-size: 12px;
+    color: #4e5d78;
+    background: #f5f8fc;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 10px;
+    line-height: 1.2;
+}
+@media (max-width: 880px) {
+    .skills__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+    .skills__grid { grid-template-columns: 1fr; }
+}
