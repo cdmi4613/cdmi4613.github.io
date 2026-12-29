@@ -15,10 +15,10 @@ window.DM_PROJECTS = [
 
         title: '메가티켓 (Mega Ticket)',
         subtitle: '대규모 동시 접속 티켓 예매 클라우드 인프라 · 6인 팀 프로젝트',
-        lead: '팀 프로젝트 — 나의 역할은 IaC · CI/CD',
+        lead: '맡은 역할 · IaC · CI/CD',
 
         description:
-            '티켓 예매처럼 순간 트래픽이 몰리는 서비스를 AWS EKS 위에 안정적으로 올린 6인 팀 프로젝트입니다. 저는 그중 IaC(Terraform)와 CI/CD(GitHub Actions · Argo CD)를 전담해, 같은 환경을 코드로 재현하고 Git 커밋 하나로 검증·배포가 자동화되도록 구성했습니다.',
+            '티켓 예매처럼 순간 트래픽이 몰리는 서비스를 AWS EKS 위에 안정적으로 올린 6인 팀 프로젝트입니다. 제가 맡은 파트는 IaC(Terraform)와 CI/CD(GitHub Actions · Argo CD)로, 같은 환경을 코드로 재현하고 Git 커밋 하나로 검증·배포가 자동화되도록 구성했습니다.',
 
         tags: [
             'Amazon EKS',
@@ -32,7 +32,7 @@ window.DM_PROJECTS = [
         ],
 
         metrics: [
-            ['나의 역할', 'IaC · CI/CD'],
+            ['맡은 역할', 'IaC · CI/CD'],
             ['Terraform 모듈', '17개 (prd · dr 공용)'],
             ['인증 방식', 'OIDC 임시 키'],
         ],
@@ -583,7 +583,7 @@ window.DM_PROJECTS = [
         tags: ['React', 'TypeScript', 'SCSS', 'Figma', 'REST API', 'GitLab'],
 
         metrics: [
-            ['나의 역할', '화면기획 · UI/UX · 프론트엔드'],
+            ['맡은 역할', '화면기획 · UI/UX · 프론트엔드'],
             ['기간 · 인원', '2024.12~2025.03 · 4인'],
         ],
 
@@ -616,12 +616,21 @@ window.DM_PROJECTS = [
 
         galleries: [
             {
-                id: 'crm',
+                id: 'flow',
+                label: '영업 흐름',
+                heading: '영업 프로세스 흐름',
+                summary: '문의 → 상담 → 계약 → 수주 단계 설계',
+                items: [
+                    ['crm-flow.png', '영업 프로세스', '문의부터 수주까지 업무 단계를 시스템화']
+                ]
+            },
+            {
+                id: 'screen',
                 label: '구현 화면',
                 heading: 'CRM 구현 화면',
-                summary: '고객·영업 관리 화면',
+                summary: '고객·영업 관리 화면 (민감정보 보호 처리)',
                 items: [
-                    ['crm-main.jpg', 'CRM 메인', '고객 지도·상담 관리 화면']
+                    ['crm-main.jpg', 'CRM 메인', '고객 지도·상담 관리 · 민감정보 블러 처리']
                 ]
             }
         ],
@@ -659,7 +668,7 @@ window.DM_PROJECTS = [
         tags: ['React', 'Redux', 'ECharts', 'Tailwind CSS', 'REST API'],
 
         metrics: [
-            ['나의 역할', '화면기획 · 프론트엔드'],
+            ['맡은 역할', '화면기획 · 프론트엔드'],
             ['핵심', 'ECharts 실시간 차트'],
         ],
 
@@ -722,7 +731,7 @@ window.DM_PROJECTS = [
         tags: ['Python', 'YOLO11s', 'OpenCV', 'ROI 분석', 'Object Tracking'],
 
         metrics: [
-            ['나의 역할', '모델 적용 · 위험도 로직'],
+            ['맡은 역할', '모델 적용 · 위험도 로직'],
             ['위험도', '0 ~ 100 점수화'],
         ],
 
@@ -756,12 +765,12 @@ window.DM_PROJECTS = [
         galleries: [
             {
                 id: 'ai',
-                label: '분석 영상',
-                heading: '분석 대상 영상',
-                summary: '횡단보도 보행자·차량 이동 분석 영상',
+                label: '탐지 · 위험도',
+                heading: '객체 탐지 · 위험도 분석',
+                summary: 'ROI 기반 보행자·차량 탐지와 위험 상황 감지',
                 items: [
-                    ['ai-crosswalk-01.jpg', '횡단보도 영상', '보행자·차량 이동 분석 대상 프레임'],
-                    ['ai-crosswalk-02.jpg', '교차 상황', '보행자·차량 교차 상황 프레임']
+                    ['ai-crosswalk-01.jpg', 'ROI 활성 · 객체 탐지', '횡단보도 ROI 설정 · 보행자/차량 실시간 탐지'],
+                    ['ai-crosswalk-02.jpg', '위험 감지 (빨강)', '차량이 ROI 접근 시 위험 표시 · 위험도 88/100']
                 ]
             }
         ],

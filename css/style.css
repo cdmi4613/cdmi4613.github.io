@@ -1264,3 +1264,126 @@ a:focus-visible {
 .project[hidden] {
     display: none !important;
 }
+
+/* ===== 수정: 프로필 라이트 + 프로젝트와 경계 ===== */
+.profile {
+    background: var(--white);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(21, 42, 76, .04);
+    color: var(--ink);
+    margin: 22px 0 8px;
+}
+.profile__name { color: var(--ink); }
+.profile__name span { color: var(--muted); }
+.profile__tagline { color: var(--muted); }
+.profile__cols { border-top: 1px solid var(--border); }
+.profile__facts li,
+.profile__path li {
+    color: #52627d;
+    border-color: var(--border);
+    background: #f7f9fd;
+}
+.profile__facts li.is-cert {
+    background: #eef3ff;
+    border-color: #c9d8f5;
+    color: var(--blue);
+    font-weight: 700;
+}
+.profile__path li { background: #fff; border-style: dashed; }
+.profile__path li:not(:last-child)::after { color: #aab6cc; }
+
+.projects-heading {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 2px solid var(--border);
+}
+
+/* ===== 수정: 분야 탭 카테고리별 색 구분 ===== */
+.cat-tab {
+    --c: var(--blue);
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+.cat-tab[data-cat="frontend"] { --c: var(--teal); }
+.cat-tab[data-cat="ai"] { --c: #4f46e5; }
+.cat-tab::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    background: var(--c);
+}
+.cat-tab:hover {
+    border-color: var(--c);
+    color: var(--ink);
+}
+.cat-tab.is-active {
+    background: var(--c);
+    border-color: var(--c);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(21, 42, 76, .18);
+}
+.cat-tab.is-active::before { background: #fff; }
+
+/* ===== 신규: 트러블슈팅 슬라이더 ===== */
+.ts-slider {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    padding: 24px;
+}
+.ts-slide { display: grid; gap: 12px; }
+.ts-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #f7f9fd;
+    border-left: 4px solid var(--border);
+}
+.ts-row--issue { border-left-color: #e0574b; background: #fdf3f2; }
+.ts-row--sol { border-left-color: var(--blue); background: #f1f5ff; }
+.ts-row--res { border-left-color: var(--teal); background: #edf8f6; }
+.ts-label {
+    flex: 0 0 48px;
+    font-weight: 800;
+    font-size: 13px;
+    padding-top: 2px;
+}
+.ts-row--issue .ts-label { color: #c0392b; }
+.ts-row--sol .ts-label { color: var(--blue); }
+.ts-row--res .ts-label { color: var(--teal); }
+.ts-text { margin: 0; font-size: 14px; line-height: 1.65; color: #33425c; }
+.ts-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 18px;
+}
+.ts-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+.ts-btn:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
+.ts-counter {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .05em;
+}
+.result-solo { width: 100%; }
+
+.ts-slide[hidden] { display: none !important; }

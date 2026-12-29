@@ -457,129 +457,86 @@
     }
 
     function addResults(panel, p) {
-        const section = make(
-            'section',
-            'content-block summary-block'
-        );
-
-        const cards = make(
-            'div',
-            'summary-grid'
-        );
-
         const hasIssues = p.troubleshooting && p.troubleshooting.length;
         const hasOutcomes = p.outcomes && p.outcomes.length;
 
-        const issue = make(
-            'div',
-            'summary-card summary-card--issue'
-        );
+        if (hasIssues) {
+            const tsSection = make('section', 'content-block');
 
-        appendText(
-            issue,
-            'span',
-            'summary-kicker',
-            '04 / TROUBLESHOOTING'
-        );
-
-        appendText(
-            issue,
-            'h3',
-            '',
-            '문제 해결'
-        );
-
-        (p.troubleshooting || []).forEach(t => {
-            const item = make(
-                'div',
-                'issue-item'
+            tsSection.append(
+                makeHeading('04', 'TROUBLESHOOTING', '문제 해결', '핵심 이슈와 해결 과정')
             );
 
-            appendText(
-                item,
-                'span',
-                '',
-                '문제'
-            );
+            const slider = make('div', 'ts-slider');
+            const track = make('div', 'ts-track');
 
-            appendText(
-                item,
-                'p',
-                '',
-                t.issue
-            );
+            p.troubleshooting.forEach(t => {
+                const slide = make('article', 'ts-slide');
 
-            appendText(
-                item,
-                'span',
-                '',
-                '접근'
-            );
+                [
+                    ['문제', t.issue, 'issue'],
+                    ['접근', t.solution, 'sol'],
+                    ['결과', t.result, 'res']
+                ].forEach(([label, text, cls]) => {
+                    const row = make('div', 'ts-row ts-row--' + cls);
+                    appendText(row, 'span', 'ts-label', label);
+                    appendText(row, 'p', 'ts-text', text);
+                    slide.append(row);
+                });
 
-            appendText(
-                item,
-                'p',
-                '',
-                t.solution
-            );
+                track.append(slide);
+            });
 
-            appendText(
-                item,
-                'span',
-                '',
-                '결과'
-            );
+            slider.append(track);
 
-            appendText(
-                item,
-                'p',
-                '',
-                t.result
-            );
+            if (p.troubleshooting.length > 1) {
+                const nav = make('div', 'ts-nav');
+                const prev = appendText(nav, 'button', 'ts-btn', '←');
+                const counter = appendText(nav, 'span', 'ts-counter', '');
+                const next = appendText(nav, 'button', 'ts-btn', '→');
 
-            issue.append(item);
-        });
+                prev.type = 'button';
+                next.type = 'button';
+                prev.setAttribute('aria-label', '이전 사례');
+                next.setAttribute('aria-label', '다음 사례');
 
-        const result = make(
-            'div',
-            'summary-card summary-card--result'
-        );
+                let i = 0;
+                const total = p.troubleshooting.length;
+                const slides = Array.from(track.children);
 
-        appendText(
-            result,
-            'span',
-            'summary-kicker',
-            '05 / RESULTS'
-        );
+                const show = () => {
+                    slides.forEach((s, idx) => { s.hidden = idx !== i; });
+                    counter.textContent =
+                        String(i + 1).padStart(2, '0') + ' / ' +
+                        String(total).padStart(2, '0');
+                };
 
-        appendText(
-            result,
-            'h3',
-            '',
-            '구현 성과'
-        );
+                prev.addEventListener('click', () => { i = (i - 1 + total) % total; show(); });
+                next.addEventListener('click', () => { i = (i + 1) % total; show(); });
 
-        const list = make(
-            'ul',
-            'result-list'
-        );
+                slider.append(nav);
+                show();
+            }
 
-        (p.outcomes || []).forEach(value => {
-            appendText(
-                list,
-                'li',
-                '',
-                value
-            );
-        });
+            tsSection.append(slider);
+            panel.append(tsSection);
+        }
 
-        result.append(list);
+        if (hasOutcomes) {
+            const section = make('section', 'content-block summary-block');
 
-        if (hasIssues) cards.append(issue);
-        if (hasOutcomes) cards.append(result);
+            const result = make('div', 'summary-card summary-card--result result-solo');
 
-        section.append(cards);
-        panel.append(section);
+            appendText(result, 'span', 'summary-kicker', '05 / RESULTS');
+            appendText(result, 'h3', '', '구현 성과');
+
+            const list = make('ul', 'result-list');
+            p.outcomes.forEach(value => appendText(list, 'li', '', value));
+
+            result.append(list);
+            section.append(result);
+            panel.append(section);
+        }
     }
 
     function renderProject(p) {
