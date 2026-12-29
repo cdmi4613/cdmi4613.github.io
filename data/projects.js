@@ -604,23 +604,23 @@ window.DM_PROJECTS = [
 
         galleries: [
             {
+                id: 'screen',
+                label: '구현 화면',
+                heading: 'CRM 구현 화면',
+                summary: '실제 구현 화면 · 민감정보 블러 + 구현 내용 표기',
+                items: [
+                    ['crm-main.jpg', '고객사 지도 · 검색', '지도 연동 · 고객사 마커·검색 화면 구현'],
+                    ['crm-list.jpg', '업무 관리', '문의·제안·계약·납품 진행단계 관리 화면 구현'],
+                    ['crm-form.jpg', '고객사 등록', '회원 등록 폼·주소 검색 화면 구현']
+                ]
+            },
+            {
                 id: 'flow',
                 label: '영업 흐름',
                 heading: '영업 프로세스 흐름',
                 summary: '문의 → 상담 → 계약 → 수주 단계 설계',
                 items: [
                     ['crm-flow.png', '영업 프로세스', '문의부터 수주까지 업무 단계를 시스템화']
-                ]
-            },
-            {
-                id: 'screen',
-                label: '구현 화면',
-                heading: 'CRM 구현 화면',
-                summary: '고객·영업 관리 화면 (민감정보 보호 처리)',
-                items: [
-                    ['crm-main.jpg', '고객사 지도', '지도 기반 고객사 조회·검색 (민감정보 블러)'],
-                    ['crm-list.jpg', '업무 관리', '문의·제안·계약·납품 진행단계 관리 (민감정보 블러)'],
-                    ['crm-form.jpg', '고객사 등록', '신규·기존 회원 정보 등록 화면']
                 ]
             }
         ],
@@ -694,11 +694,11 @@ window.DM_PROJECTS = [
                 id: 'dash',
                 label: '대시보드',
                 heading: '모니터링 대시보드',
-                summary: '실시간 · 이력 · 종합 화면 (ECharts, 샘플 데이터)',
+                summary: '실제 코드 기반 재현 · 구현 내용 표기 (샘플 데이터)',
                 items: [
-                    ['juyeon-realtime.jpg', '실시간 모니터링', '포집 농도 실시간 추이·측정 로그'],
-                    ['juyeon-history.jpg', '이력 조회', '기간별 측정 이력 추이·집계 테이블'],
-                    ['juyeon-overall.jpg', '종합 현황', '가동률·처리량 요약 · 일자별 포집량 · 상태 분포']
+                    ['juyeon-realtime.jpg', '실시간 [분리형]', '6개 센서 실시간 라인차트 구현'],
+                    ['juyeon-overall.jpg', '실시간 [통합형]', '다중 센서 통합 그래프 · 실시간 상태창'],
+                    ['juyeon-history.jpg', '히스토리 조회', '기간·항목 조회 필터 + 이력 차트·테이블']
                 ]
             }
         ],
