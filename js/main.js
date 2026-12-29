@@ -467,6 +467,9 @@
             'summary-grid'
         );
 
+        const hasIssues = p.troubleshooting && p.troubleshooting.length;
+        const hasOutcomes = p.outcomes && p.outcomes.length;
+
         const issue = make(
             'div',
             'summary-card summary-card--issue'
@@ -486,7 +489,7 @@
             '문제 해결'
         );
 
-        p.troubleshooting.forEach(t => {
+        (p.troubleshooting || []).forEach(t => {
             const item = make(
                 'div',
                 'issue-item'
@@ -561,7 +564,7 @@
             'result-list'
         );
 
-        p.outcomes.forEach(value => {
+        (p.outcomes || []).forEach(value => {
             appendText(
                 list,
                 'li',
@@ -571,7 +574,9 @@
         });
 
         result.append(list);
-        cards.append(issue, result);
+
+        if (hasIssues) cards.append(issue);
+        if (hasOutcomes) cards.append(result);
 
         section.append(cards);
         panel.append(section);
@@ -584,6 +589,7 @@
         );
 
         article.id = 'project-' + p.id;
+        article.dataset.category = p.category || 'cloud';
 
         const toggle = make(
             'button',
@@ -699,10 +705,15 @@
 
         panel.append(intro);
 
-        addArchitecture(panel, p);
-        addFeatures(panel, p);
+        if (p.architecture) {
+            addArchitecture(panel, p);
+        }
 
-        if (p.type !== 'main') {
+        if (p.features && p.features.length) {
+            addFeatures(panel, p);
+        }
+
+        if (p.type !== 'main' && p.architecture) {
             const preview = zoomable(
                 p.architecture,
                 p.title + ' 아키텍처',
@@ -714,11 +725,16 @@
 
         if (p.galleries) {
             addGallery(panel, p);
-        } else {
+        }
+
+        if (p.process) {
             addProcess(panel, p);
         }
 
-        addResults(panel, p);
+        if ((p.troubleshooting && p.troubleshooting.length) ||
+            (p.outcomes && p.outcomes.length)) {
+            addResults(panel, p);
+        }
 
         toggle.addEventListener('click', () => {
             const open = panel.hidden;
@@ -743,6 +759,38 @@
     }
 
     projects.forEach(renderProject);
+
+    // 카테고리 탭 필터
+    const tabButtons = Array.from(
+        document.querySelectorAll('.cat-tab')
+    );
+
+    const articles = Array.from(
+        root.querySelectorAll('.project')
+    );
+
+    function activateCategory(cat) {
+        tabButtons.forEach(btn => {
+            const on = btn.dataset.cat === cat;
+            btn.classList.toggle('is-active', on);
+            btn.setAttribute('aria-selected', String(on));
+        });
+
+        articles.forEach(article => {
+            const show = (article.dataset.category || 'cloud') === cat;
+            article.hidden = !show;
+        });
+    }
+
+    if (tabButtons.length) {
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activateCategory(btn.dataset.cat);
+            });
+        });
+
+        activateCategory('cloud');
+    }
 
     document.addEventListener('click', e => {
         const trigger = e.target.closest('[data-zoom]');

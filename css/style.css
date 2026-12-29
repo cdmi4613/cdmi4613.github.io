@@ -1142,3 +1142,125 @@ a:focus-visible {
 .project--main .project-intro {
     grid-template-columns: minmax(0, 1fr);
 }
+/* ===== 프로필 (상단 간단 이력) ===== */
+.profile {
+    margin: 22px 0 10px;
+    padding: 26px 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(115deg, #14243f, #22385e);
+    color: #fff;
+}
+.profile__name {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+.profile__name span {
+    margin-left: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #9fb2d4;
+}
+.profile__tagline {
+    margin: 8px 0 0;
+    color: #c6d3e8;
+    font-size: 14px;
+}
+.profile__cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 40px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+}
+.profile__facts,
+.profile__path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.profile__path {
+    counter-reset: step;
+    align-items: center;
+}
+.profile__facts li,
+.profile__path li {
+    font-size: 13px;
+    color: #dbe5f4;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+}
+.profile__facts li.is-cert {
+    background: rgba(99, 179, 237, .18);
+    border-color: rgba(99, 179, 237, .45);
+    color: #e4f1ff;
+    font-weight: 700;
+}
+.profile__path li {
+    border-style: dashed;
+    position: relative;
+}
+.profile__path li:not(:last-child)::after {
+    content: "→";
+    margin-left: 12px;
+    color: #7f93b5;
+}
+
+/* ===== 분야 탭 ===== */
+.projects-title {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    color: var(--ink);
+}
+.projects-title span {
+    color: #8f9fb8;
+}
+.cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px 0 26px;
+}
+.cat-tab {
+    padding: 11px 22px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+.cat-tab:hover {
+    border-color: #b9c6dd;
+    color: var(--ink);
+}
+.cat-tab.is-active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(21, 42, 76, .18);
+}
+
+/* 분야별 프로젝트 카드 강조색 */
+.project--frontend {
+    --accent: var(--teal);
+    --accent-soft: #e6f6f4;
+}
+.project--ai {
+    --accent: #4f46e5;
+    --accent-soft: #eef0ff;
+}
+.project[hidden] {
+    display: none !important;
+}

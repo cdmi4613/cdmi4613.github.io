@@ -29,17 +29,44 @@
             </span>
         </div>
 
+        <section class="profile">
+            <div class="profile__head">
+                <h1 class="profile__name">추다민 <span>Chu Da Min</span></h1>
+                <p class="profile__tagline">프론트엔드에서 클라우드로 확장한 인프라 엔지니어</p>
+            </div>
+
+            <div class="profile__cols">
+                <ul class="profile__facts">
+                    <li>1996년생</li>
+                    <li>대전대 커뮤니케이션디자인</li>
+                    <li class="is-cert">AWS SAA-C03</li>
+                    <li class="is-cert">정보처리기사</li>
+                </ul>
+                <ol class="profile__path">
+                    <li>프론트엔드 개발 · 그란코</li>
+                    <li>백엔드 부트캠프</li>
+                    <li>클라우드 부트캠프 · 메가존</li>
+                </ol>
+            </div>
+        </section>
+
         <div class="projects-heading">
             <div>
                 <p class="eyebrow">SELECTED WORKS / 2026</p>
-                <h1>Infrastructure <span>Projects.</span></h1>
+                <h2 class="projects-title">Projects <span>by field.</span></h2>
             </div>
             <p>
-                서비스 구축부터 배포 자동화, 데이터 정합성, 운영 관측성까지
+                클라우드 · CI/CD를 중심으로, 프론트엔드와 AI까지
                 <br>
-                직접 설계하고 구현한 인프라 프로젝트
+                직접 설계하고 구현한 프로젝트
             </p>
         </div>
+
+        <nav class="cat-tabs" role="tablist" aria-label="프로젝트 분야">
+            <button class="cat-tab" type="button" data-cat="cloud" role="tab">클라우드 · CI/CD</button>
+            <button class="cat-tab" type="button" data-cat="frontend" role="tab">프론트엔드</button>
+            <button class="cat-tab" type="button" data-cat="ai" role="tab">AI</button>
+        </nav>
 
         <div class="project-list" id="project-list"></div>
 

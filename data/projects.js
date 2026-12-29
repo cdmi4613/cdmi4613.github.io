@@ -6,11 +6,142 @@
 
 window.DM_PROJECTS = [
     {
-        id: 'main',
+        id: 'mega',
         number: 'MAIN PROJECT',
         type: 'main',
+        category: 'cloud',
         open: true,
-        label: 'FEATURED / END-TO-END INFRASTRUCTURE',
+        label: 'TEAM / CLOUD TICKETING INFRA',
+
+        title: '메가티켓 (Mega Ticket)',
+        subtitle: '대규모 동시 접속 티켓 예매 클라우드 인프라 · 6인 팀 프로젝트',
+        lead: '팀 프로젝트 — 나의 역할은 IaC · CI/CD',
+
+        description:
+            '티켓 예매처럼 순간 트래픽이 몰리는 서비스를 AWS EKS 위에 안정적으로 올린 6인 팀 프로젝트입니다. 저는 그중 IaC(Terraform)와 CI/CD(GitHub Actions · Argo CD)를 전담해, 같은 환경을 코드로 재현하고 Git 커밋 하나로 검증·배포가 자동화되도록 구성했습니다.',
+
+        tags: [
+            'Amazon EKS',
+            'Terraform',
+            'GitHub Actions',
+            'Argo CD',
+            'OIDC',
+            'IRSA',
+            'Karpenter',
+            'Helm'
+        ],
+
+        metrics: [
+            ['나의 역할', 'IaC · CI/CD'],
+            ['Terraform 모듈', '17개 (prd · dr 공용)'],
+            ['인증 방식', 'OIDC 임시 키'],
+        ],
+
+        architecture:
+            'images/architecture/mega/mega-cicd-architecture.png',
+
+        architectureText:
+            'GitHub Actions(CI) → 웹 S3·CloudFront / 서버 이미지 ECR · Argo CD(GitOps) → EKS 반영 · 클러스터 접속정보 외부 비노출, 롤백은 revert 한 번',
+
+        features: [
+            {
+                no: '01',
+                icon: '⌘',
+                title: 'IaC — Terraform',
+                text: 'VPC·EKS·DB 등 17개 모듈화 · prd/dr 환경 분리 · State는 S3+KMS, 비밀값은 Git 밖(Secrets Manager)'
+            },
+            {
+                no: '02',
+                icon: '◉',
+                title: '키 없는 인증 — OIDC',
+                text: 'GitHub Actions가 OIDC로 STS 임시 키 발급 · 장기 액세스 키 미사용 · Role별 권한 분리'
+            },
+            {
+                no: '03',
+                icon: '▣',
+                title: 'CI — GitHub Actions',
+                text: 'PR 검증 → main 병합 시 웹은 S3·CloudFront, 서버는 이미지 ECR 업로드 후 태그 커밋'
+            },
+            {
+                no: '04',
+                icon: '⟳',
+                title: 'CD — Argo CD (GitOps)',
+                text: 'Git 태그 커밋 감시 → EKS 반영 · Self-Heal 자동 복구 · App of Apps · revert 롤백'
+            },
+            {
+                no: '05',
+                icon: '⚷',
+                title: '비밀값 보호 — IRSA',
+                text: 'Secrets Manager에 앱별 분리 보관 · Pod별 IRSA로 자기 시크릿만 최소 권한 접근'
+            },
+            {
+                no: '06',
+                icon: '↗',
+                title: '비용 최적화 — Karpenter',
+                text: '평시 user 노드 0대 · 피크 때만 자동 확장(0→6) · 종료 시 노드 0·DB 중지 런북'
+            }
+        ],
+
+        galleries: [
+            {
+                id: 'iac',
+                label: 'IaC (Terraform)',
+                heading: 'Infrastructure as Code',
+                summary: '모듈화 · 키 없는 인증 · 상태/비밀값 보호 · plan·apply',
+                items: [
+                    ['mega-iac-modules.jpg', 'Terraform Modules', '17개 공통 모듈 · prd·dr 공용'],
+                    ['mega-iac-oidc.jpg', '키 없는 AWS 인증', 'OIDC · STS · IAM 임시 키'],
+                    ['mega-iac-secrets.jpg', 'State·비밀값 보호', 'S3+KMS · Secrets Manager · IRSA'],
+                    ['mega-iac-planapply.jpg', '인프라 배포 plan·apply', 'PR 검증 → 승인 → apply']
+                ]
+            },
+            {
+                id: 'cicd',
+                label: 'CI/CD (GitOps)',
+                heading: 'CI/CD 파이프라인',
+                summary: 'GitHub Actions 검증·빌드 · Argo CD 자동 배포',
+                items: [
+                    ['mega-cicd-overview.jpg', 'CI/CD 개요', 'GitHub Actions(CI) · Argo CD(CD)'],
+                    ['mega-cicd-appofapps.jpg', 'Argo CD App of Apps', 'Root App이 하위 앱 배포·관리'],
+                    ['mega-cicd-argocd.jpg', 'Argo CD 동기화', 'Healthy · Synced 상태 관리'],
+                    ['mega-cicd-trouble.jpg', '트러블슈팅', 'ALB 분리 · 변수 통합 · 동기화 복구']
+                ]
+            }
+        ],
+
+        troubleshooting: [
+            {
+                issue: 'Ingress 삭제 시 ALB까지 삭제될 수 있는 결합 문제',
+                solution: 'ALB·Target Group은 Terraform으로 관리하고 TargetGroupBinding으로 Pod 자동 등록·해제',
+                result: 'ALB 독립 관리 · 앱 재배포에도 ALB/DNS 유지'
+            },
+            {
+                issue: '실행 환경·변수 관리 이원화 (GitLab CI + Terraform Cloud)',
+                solution: 'GitHub Actions + S3 State(KMS) 구조로 전환해 실행·상태·변수를 한 곳으로',
+                result: '관리 구조 단순화 · 상태/비밀값 보호 일원화'
+            },
+            {
+                issue: '노드 0대 구간 CronJob 실패로 Argo CD Degraded',
+                solution: '실패 Job 정리 후 배치 수동 재실행 · 종료 전 CronJob suspend로 재발 방지',
+                result: '변경 반영 후 정상화 · 재시작 절차 문서화(런북)'
+            }
+        ],
+
+        outcomes: [
+            'Terraform 17개 모듈로 prd·dr 환경을 동일하게 코드 재현',
+            'OIDC·IRSA로 장기 키 없는 최소 권한 인증 구성',
+            'GitHub Actions + Argo CD GitOps 자동 배포 · revert 롤백',
+            'Karpenter 수요 기반 확장 · 종료 런북으로 비용 최적화'
+        ]
+    },
+
+    {
+        id: 'main',
+        number: 'SUB PROJECT 01',
+        type: 'main',
+        category: 'cloud',
+        open: false,
+        label: 'PERSONAL / END-TO-END INFRASTRUCTURE',
 
         title: 'DM Ticket',
         subtitle: '동시 접속을 고려한 티켓 예매 인프라',
@@ -242,8 +373,9 @@ window.DM_PROJECTS = [
 
     {
         id: 'sub01',
-        number: 'SUB PROJECT 01',
+        number: 'SUB PROJECT 02',
         type: 'aws',
+        category: 'cloud',
         open: false,
         label: 'AWS / COMPUTE & DELIVERY',
 
@@ -338,8 +470,9 @@ window.DM_PROJECTS = [
 
     {
         id: 'sub02',
-        number: 'SUB PROJECT 02',
+        number: 'SUB PROJECT 03',
         type: 'eks',
+        category: 'cloud',
         open: false,
         label: 'AWS / KUBERNETES & DATA',
 
@@ -429,6 +562,221 @@ window.DM_PROJECTS = [
             'Terraform 기반 EKS·RDS 인프라 구성',
             'ALB Ingress · RDS Proxy · Secrets Manager 연동 설계',
             'GitHub Actions · Argo CD 배포 리소스 구성'
+        ]
+    },
+
+    {
+        id: 'crm',
+        number: 'FRONTEND 01',
+        type: 'frontend',
+        category: 'frontend',
+        open: false,
+        label: 'FRONTEND / 화면기획 · 프론트엔드',
+
+        title: '그란코 고객관리시스템 (CRM 1.0)',
+        subtitle: '화면기획 및 프론트엔드 · 그란코 (2024.12 ~ 2025.03)',
+        lead: '영업 프로세스를 반영한 사내 고객관리 시스템',
+
+        description:
+            '문의·상담·계약·수주로 이어지는 영업 업무를 시스템화한 사내 CRM입니다. 업무 분석과 화면 기획(IA·화면 흐름)부터 Figma 디자인, React 구현, API 연동까지 담당해 영업팀이 직접 사용하는 CRM 1.0을 완성했습니다.',
+
+        tags: ['React', 'TypeScript', 'SCSS', 'Figma', 'REST API', 'GitLab'],
+
+        metrics: [
+            ['나의 역할', '화면기획 · UI/UX · 프론트엔드'],
+            ['기간 · 인원', '2024.12~2025.03 · 4인'],
+        ],
+
+        features: [
+            {
+                no: '01',
+                icon: '▥',
+                title: '업무 분석 · 기획',
+                text: '문의·상담·계약·수주 단계 정의 · IA 및 화면 흐름 설계'
+            },
+            {
+                no: '02',
+                icon: '◎',
+                title: 'UI/UX 디자인',
+                text: 'Figma로 공통 UI·일관성 설계 · 자주 쓰는 정보 접근성 고려'
+            },
+            {
+                no: '03',
+                icon: '▣',
+                title: '프론트엔드 구현',
+                text: 'React · TypeScript · SCSS 기반 화면 구현'
+            },
+            {
+                no: '04',
+                icon: '⟳',
+                title: 'API 연동 · 테스트',
+                text: 'REST API 연동 및 기능 테스트 · 영업팀 실사용 검증'
+            }
+        ],
+
+        galleries: [
+            {
+                id: 'crm',
+                label: '구현 화면',
+                heading: 'CRM 구현 화면',
+                summary: '고객·영업 관리 화면',
+                items: [
+                    ['crm-main.jpg', 'CRM 메인', '고객 지도·상담 관리 화면']
+                ]
+            }
+        ],
+
+        troubleshooting: [
+            {
+                issue: '구현에 집중해 작업 순서·우선순위 정리가 부족',
+                solution: '요구사항·작업 범위를 먼저 명확히 하고 기능별 우선순위·검토 절차 수립',
+                result: '사전 검토·단계적 작업 관리의 중요성을 체득'
+            }
+        ],
+
+        outcomes: [
+            '계획 단계에 머물던 CRM을 개발 버전으로 구현',
+            '영업팀이 직접 사용하는 CRM 1.0 완성',
+            '기획부터 프론트엔드 구현까지 전 과정 수행'
+        ]
+    },
+
+    {
+        id: 'juyeon',
+        number: 'FRONTEND 02',
+        type: 'frontend',
+        category: 'frontend',
+        open: false,
+        label: 'FRONTEND / 화면기획 · 프론트엔드',
+
+        title: '주연테크 모니터링 대시보드',
+        subtitle: '화면기획 및 프론트엔드 · 주연테크 (2024)',
+        lead: '구리이온 포집 센서 데이터 실시간·이력 대시보드',
+
+        description:
+            '구리이온 포집 공정의 센서 데이터를 실시간과 이력으로 시각화한 React 대시보드입니다. ECharts 기반 그래프와 Redux 상태 관리로 실시간 모니터링과 이력 조회 화면을 구현했습니다.',
+
+        tags: ['React', 'Redux', 'ECharts', 'Tailwind CSS', 'REST API'],
+
+        metrics: [
+            ['나의 역할', '화면기획 · 프론트엔드'],
+            ['핵심', 'ECharts 실시간 차트'],
+        ],
+
+        features: [
+            {
+                no: '01',
+                icon: '◉',
+                title: '실시간 모니터링',
+                text: '센서 데이터를 실시간 수신·갱신하는 대시보드 화면'
+            },
+            {
+                no: '02',
+                icon: '▦',
+                title: '이력 조회',
+                text: '기간별 측정 이력 조회 및 데이터 테이블 구성'
+            },
+            {
+                no: '03',
+                icon: '↗',
+                title: '데이터 시각화',
+                text: 'ECharts 기반 영역·추이 그래프로 지표 시각화'
+            },
+            {
+                no: '04',
+                icon: '⌘',
+                title: '상태 관리',
+                text: 'Redux로 센서·차트 상태 관리 · 컴포넌트 구조화'
+            }
+        ],
+
+        process: [
+            ['01', '요구 분석', '모니터링 지표·화면 요구사항 정리'],
+            ['02', '화면 설계', '실시간·이력 페이지 구조 및 컴포넌트 설계'],
+            ['03', 'React 구현', '컴포넌트·Redux 상태 구성 및 화면 구현'],
+            ['04', '차트 연동', 'ECharts 그래프와 API 데이터 연동']
+        ],
+
+        outcomes: [
+            '실시간·이력 모니터링 대시보드 구현',
+            'ECharts 기반 센서 데이터 시각화',
+            'Redux 상태 관리 기반 컴포넌트 구조화'
+        ]
+    },
+
+    {
+        id: 'crosswalk',
+        number: 'AI 01',
+        type: 'ai',
+        category: 'ai',
+        open: false,
+        label: 'AI / 객체탐지 · 컴퓨터비전',
+
+        title: '스마트 횡단보도 위험도 분석',
+        subtitle: 'AI 객체탐지 기반 보행 안전 분석 · 3인 (2026.05 ~ 2026.06)',
+        lead: '객체탐지와 ROI 분석으로 위험 상황을 실시간 판단',
+
+        description:
+            'YOLO 객체탐지로 보행자·차량을 인식하고, ROI 기반 위치 분석과 객체 트래킹, 접근도 계산으로 위험도를 실시간 산출하는 AI 분석 MVP입니다. 저는 객체인식 모델 적용과 ROI·위험도 판단 로직 구현을 담당했습니다.',
+
+        tags: ['Python', 'YOLO11s', 'OpenCV', 'ROI 분석', 'Object Tracking'],
+
+        metrics: [
+            ['나의 역할', '모델 적용 · 위험도 로직'],
+            ['위험도', '0 ~ 100 점수화'],
+        ],
+
+        features: [
+            {
+                no: '01',
+                icon: '◉',
+                title: '객체 탐지',
+                text: 'YOLO11s로 보행자·차량 Detection'
+            },
+            {
+                no: '02',
+                icon: '▥',
+                title: 'ROI 위치 분석',
+                text: '관심 영역(ROI) 기반 보행자·차량 위치 판단'
+            },
+            {
+                no: '03',
+                icon: '⟳',
+                title: '객체 트래킹',
+                text: '프레임 간 객체 추적으로 이동·정지 상태 분석'
+            },
+            {
+                no: '04',
+                icon: '↗',
+                title: '위험도 산출',
+                text: '접근도·거리 기반 위험도 점수(0~100) · 증가/감소 요인 표시'
+            }
+        ],
+
+        galleries: [
+            {
+                id: 'ai',
+                label: '분석 영상',
+                heading: '분석 대상 영상',
+                summary: '횡단보도 보행자·차량 이동 분석 영상',
+                items: [
+                    ['ai-crosswalk-01.jpg', '횡단보도 영상', '보행자·차량 이동 분석 대상 프레임'],
+                    ['ai-crosswalk-02.jpg', '교차 상황', '보행자·차량 교차 상황 프레임']
+                ]
+            }
+        ],
+
+        process: [
+            ['01', 'Detection', 'YOLO11s로 보행자·차량 객체 탐지'],
+            ['02', 'ROI 분석', '관심 영역 기반 위치·상태 분석'],
+            ['03', 'Tracking', '객체 추적으로 이동·정지 판단'],
+            ['04', 'Risk Score', '접근도·거리 기반 위험도 실시간 산출']
+        ],
+
+        outcomes: [
+            '보행자·차량 Detection 및 안정적 Tracking',
+            'ROI·접근도 기반 실시간 위험도 산출',
+            'AI 분석 MVP 구현 (위험도 0~100 · 요인 표시)'
         ]
     }
 ];
