@@ -649,7 +649,7 @@ window.DM_PROJECTS = [
         label: 'FRONTEND / 화면기획 · 프론트엔드',
 
         title: '주연테크 모니터링 대시보드',
-        subtitle: '화면기획 및 프론트엔드 · 주연테크 (2024)',
+        subtitle: '화면기획 및 프론트엔드 · 그란코 (2024.10 ~ 11)',
         lead: '구리이온 포집 센서 데이터 실시간·이력 대시보드',
 
         description:
@@ -726,7 +726,7 @@ window.DM_PROJECTS = [
         label: 'AI / 객체탐지 · 컴퓨터비전',
 
         title: '스마트 횡단보도 위험도 분석',
-        subtitle: 'AI 객체탐지 기반 보행 안전 분석 · 3인 (2026.05 ~ 2026.06)',
+        subtitle: 'AI 객체탐지 기반 보행 안전 분석 · 3인 팀 프로젝트 (2026.05 ~ 2026.06)',
         lead: '객체탐지와 ROI 분석으로 위험 상황을 실시간 판단',
 
         description:
