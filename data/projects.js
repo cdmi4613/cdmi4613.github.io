@@ -14,7 +14,7 @@ window.DM_PROJECTS = [
         label: 'TEAM / CLOUD TICKETING INFRA',
 
         title: '메가티켓 (Mega Ticket)',
-        subtitle: '대규모 동시 접속 티켓 예매 클라우드 인프라 · 6인 팀 프로젝트',
+        subtitle: '대규모 동시 접속 티켓 예매 클라우드 인프라 · 6인 팀 프로젝트 (2026.11.16 ~ 12.14)',
         lead: '역할 · IaC · CI/CD',
 
         description:
@@ -144,7 +144,7 @@ window.DM_PROJECTS = [
         label: 'PERSONAL / END-TO-END INFRASTRUCTURE',
 
         title: 'DM Ticket',
-        subtitle: '동시 접속을 고려한 티켓 예매 인프라',
+        subtitle: '동시 접속을 고려한 티켓 예매 인프라 · 개인 프로젝트 (2026.11.10 ~ 11.15)',
         lead: '대기열, 좌석 선점, 운영 모니터링까지',
 
         description:
@@ -380,7 +380,7 @@ window.DM_PROJECTS = [
         label: 'AWS / COMPUTE & DELIVERY',
 
         title: 'AWS Auto Scaling & CodeDeploy',
-        subtitle: 'EC2 기반 확장형 웹 인프라와 배포 자동화',
+        subtitle: 'EC2 기반 확장형 웹 인프라와 배포 자동화 · 부트캠프 실습',
         lead: '인프라 확장과 애플리케이션 배포 흐름을 하나로',
 
         description:
@@ -471,7 +471,7 @@ window.DM_PROJECTS = [
         label: 'AWS / KUBERNETES & DATA',
 
         title: 'AWS EKS & RDS Infrastructure',
-        subtitle: '관리형 Kubernetes와 데이터 계층 연동',
+        subtitle: '관리형 Kubernetes와 데이터 계층 연동 · 부트캠프 실습',
         lead: '애플리케이션과 데이터 계층을 분리한 AWS 서비스 구조',
 
         description:
